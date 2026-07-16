@@ -361,3 +361,5 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/Lab3_1/Lab3_1.csproj
+/Lab3_1.sln
