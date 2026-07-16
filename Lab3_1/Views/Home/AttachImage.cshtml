@@ -1,0 +1,35 @@
+﻿@model Lab3_1.Models.Computer
+
+@{
+    ViewBag.Title = "Прикріпити зображення";
+}
+
+<h2>Прикріпити зображення до моделі</h2>
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    <div>
+
+        @Html.ValidationSummary(true)
+
+        <div>
+            @Html.LabelFor(model => model.Name)
+            <span>@Model.Name</span>
+        </div>
+
+        <div>
+            @Html.LabelFor(model => model.ImageId, "Завантажити зображення")
+            <input type="file" name="uploadedFile" id="uploadedFile"/>
+        </div>
+
+        <div>
+            <input type="submit" value="Завантажити зображення" />
+        </div>
+    </div>
+}
+
+@if (Model.HasImage()){
+    <img src="@Url.Action("GetImage", new { id=@Model.ImageId})" />
+    }
+

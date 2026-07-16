@@ -1,0 +1,46 @@
+﻿@model Lab3_1.Models.Computer
+
+@{
+    ViewBag.Title = "Редагувати модель";
+}
+
+<h2>Редагувати модель</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div>
+        @Html.ValidationSummary(true)
+
+        @Html.HiddenFor(model => model.Id)
+
+        <div>
+            <label for="Name">Назва моделі</label>
+            <div>
+                @Html.EditorFor(model => model.Name)
+                @Html.ValidationMessageFor(model => model.Name)
+            </div>
+        </div>
+
+        <div>
+            <label for="Year">Рік випуску</label>
+            <div>
+                @Html.EditorFor(model => model.Year)
+                @Html.ValidationMessageFor(model => model.Year)
+            </div>
+        </div>
+
+        <div>
+            <input type="submit" value="Зберегти зміни" />
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Повернутися до списку", "Index")
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
